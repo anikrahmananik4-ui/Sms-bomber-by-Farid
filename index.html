@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future SMS Automator UI</title>
+    <style>
+        /* CSS: ডিজাইন অংশ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        #log-screen {
+            margin-top: 25px;
+            background: #000;
+            height: 100px;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            color: #22c55e;
+            overflow-y: auto;
+            text-align: left;
+            border: 1px solid #1e293b;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>S-BOMBER v3.0</h1>
+        
+        <div class="input-group">
+            <label>TARGET PHONE NUMBER</label>
+            <input type="text" id="target" placeholder="+88017XXXXXXXX">
+        </div>
+
+        <div class="input-group">
+            <label>MESSAGE THREADS</label>
+            <input type="number" id="threads" placeholder="100">
+        </div>
+
+        <button onclick="executeTask()">Initiate Attack</button>
+
+        <div id="log-screen">
+            <div id="logs">> System initialized...<span class="cursor">_</span></div>
+        </div>
+    </div>
+
+    <script>
+        // JS: লজিক অংশ
+        function executeTask() {
+            const target = document.getElementById('target').value;
+            const threads = document.getElementById('threads').value;
+            const logBox = document.getElementById('logs');
+
+            if (!target || !threads) {
+                alert("Error: Target and Threads required!");
+                return;
+            }
+
+            logBox.innerHTML = "> Accessing API Gateway...<br>";
+            
+            // সিমুলেটেড প্রসেস
+            let count = 0;
+            let interval = setInterval(() => {
+                if (count < threads) {
+                    count++;
+                    let newLog = document.createElement("div");
+                    newLog.innerHTML = `> [${count}] Request sent to ${target} - <span style="color:yellow">PENDING</span>`;
+                    logBox.appendChild(newLog);
+                    logBox.parentElement.scrollTop = logBox.parentElement.scrollHeight;
+                } else {
+                    clearInterval(interval);
+                    let finalLog = document.createElement("div");
+                    finalLog.innerHTML = `> <span style="color:cyan">Task Completed Successfully.</span>`;
+                    logBox.appendChild(finalLog);
+                }
+            }, 300); // প্রতি ৩০০ মিলি-সেকেন্ডে একটি লগ আপডেট হবে
+        }
+    </script>
+</body>
+</html>
